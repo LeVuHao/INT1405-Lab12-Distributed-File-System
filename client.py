@@ -9,7 +9,7 @@ Description:
      - Local cache validation against server mtime.
      - Automatic cache invalidation upon detected modifications.
      - Buffer flush on close.
-  3. Formatted RPC interaction trace logging matching slide specifications:
+  3. Formatted RPC interaction trace logging RPC trace format:
      - [CLIENT_1] LOOKUP path='/docs/file.txt' -> Obtained FileHandle 0x8F92A1.
      - [CLIENT_1] OPEN -> Fetched Attributes (mtime=17000000). Cached locally.
      - [CLIENT_2] WRITE FileHandle 0x8F92A1 -> Modified server file (mtime=17000050).
