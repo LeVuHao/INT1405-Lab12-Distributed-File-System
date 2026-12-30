@@ -56,5 +56,11 @@ python client.py --id CLIENT_1 --port 8888
 ### 5. Ảnh chụp màn hình kết quả chạy chương trình
 ![Kết quả chạy chương trình Lab 12](screenshots/demo_output.png)
 
-- Log đầy đủ của lần chạy kiểm thử gần nhất được lưu tại: [`output/run_output.txt`](output/run_output.txt)
-- Báo cáo chi tiết định dạng Word đính kèm tại: [`docs/Bao_Cao_Lab12_Distributed_File_System_DFS.docx`](docs/Bao_Cao_Lab12_Distributed_File_System_DFS.docx)
+### 6. Báo cáo thiết kế, Phân tích kỹ thuật & Kết quả kiểm thử
+#### 6.1. Cơ chế VFS, Close-to-Open & HDFS Replication
+- **VFS Lookup & File Handle:** `VFSMetadataManager` ánh xạ đường dẫn `/docs/file.txt` sang Opaque File Handle `0x8F92A1` và quản lý metadata `inode`, `mtime`, `chunks`.
+- **Close-to-Open Caching:** `write()` giữ bản sửa đổi ở bộ đệm bẩn cục bộ (`dirty=True`) và chỉ gửi `WRITE` RPC khi `close()` nhằm giảm lưu lượng mạng; khi `CLIENT_1` đọc lại sau khi hết hạn `TTL = 2.0s`, `GETATTR` phát hiện `mtime` thay đổi (`17000050 != 17000000`), vô hiệu hóa cache cũ và nạp lại dữ liệu mới.
+- **HDFS 2x Replication & Recovery:** Tệp được cắt thành chunk lưu song song trên 2 DataNode (và tự dọn chunk dư nếu ghi đè tệp nhỏ hơn). Khi `DataNode_2` gặp sự cố, `HDFSStorageManager.fail_node()` tự động sao chép lại `Chunk 104` từ `DataNode_1` sang `DataNode_3` để khôi phục mức nhân bản `2x`.
+
+- Log đầy đủ của lần chạy kiểm thử gần nhất: [`output/run_output.txt`](output/run_output.txt)
+- Báo cáo chi tiết định dạng Word đính kèm: [`docs/Bao_Cao_Lab12_Distributed_File_System_DFS.docx`](docs/Bao_Cao_Lab12_Distributed_File_System_DFS.docx)
