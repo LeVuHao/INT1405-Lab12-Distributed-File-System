@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+
+# Java compiled outputs
+*.class
+bin/
+
+# Runtime & temporary simulation data
+runtime/
+client_cache/
+storage/
+*.log
+~$*
+
+# Lecture PDFs (kept locally, excluded from code repo)
+Lect*.pdf
+lect*.pdf
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
